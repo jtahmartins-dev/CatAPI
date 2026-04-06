@@ -1,5 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family:Poppins:wght@400;600;700;800&display=swap');
-/* Variáveis CSS */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+
 :root {
   --primary-orange: #F5842B;
   --secondary-cream: #FID586;
@@ -15,596 +15,101 @@
   --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.12);
   --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   --border-radius: 16px;
-}
-
-/* Registrando a fonte local */
-@font-face {
-  font-family: 'Appetite';
-  src: url('./assets/fonts/AppetitePro-MediumItalic-BF64cc5fc310d7e.ttf') format('opentype');
-  font-weight: normal;
-  font-style: italic;
-}
-
-/* Aplicando no projeto */
-:root {
-  /* ... suas outras variáveis ... */
   --font-main: 'Appetite', sans-serif;
 }
 
-body {
-  font-family: var(--font-main);
-  -webkit-font-smoothing: antialiased;
+@font-face {
+  font-family: 'Appetite';
+  src: url('./assets/fonts/AppetitePro-MediumItalic-BF64cc5fc310d7e.ttf') format('opentype');
+  font-style: italic;
 }
 
-/* Se quiser que os títulos tenham um destaque extra com essa fonte */
-header h1, .gallery-section h3 {
-  font-family: 'Appetite', sans-serif;
-  letter-spacing: 1px; /* Essa fonte costuma ficar linda com um leve espaçamento */
-}
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 html, body {
-  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  font-family: var(--font-main);
   background: linear-gradient(135deg, var(--bg-light) 0%, #F5F0EB 100%);
   color: var(--dark-text);
   line-height: 1.6;
   overflow-x: hidden;
-}
-
-/* ============================================
-   CONTAINER PRINCIPAL
-   ============================================ */
-
-.app-container {
-  position: relative;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 40px;
-  overflow: visible;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-/* ============================================
-   GATO DECORATIVO - MANTIDO INTOCADO
-   ============================================ */
-
-.gato-decorativo {
-  position: absolute;
-  top: -50px;
-  right: -100px;
-  width: 800px;
-  height: auto;
-  transform: scale(2);
-  transform-origin: top right;
-  right: -150px;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 1;
-}
-
-/* ============================================
-   REMOVER BARRA DE ROLAGEM VISUALMENTE
-   ============================================ */
-html, body {
-  /* Chrome, Safari and Opera */
-  &::-webkit-scrollbar {
-    display: none;
-  }
-  /* Firefox */
+  -webkit-font-smoothing: antialiased;
   scrollbar-width: none;
-  /* IE and Edge */
   -ms-overflow-style: none;
 }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 
-/* ============================================
-   TELA DE ABERTURA (VÍDEO)
-   ============================================ */
-.intro-container {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: #000;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 9999;
-  overflow: hidden;
+h3, .bungee { font-family: "Appetite" }
+header h1 { font: 800 4.5rem/1.1 'Poppins', sans-serif; color: var(--primary-orange); letter-spacing: -2px; text-shadow: 2px 4px 8px rgba(245, 132, 43, 0.1); }
+header p { font: 500 1rem 'Poppins', sans-serif; color: var(--light-text); margin-top: 8px; }
+.gallery-section h3 { font: 800 2rem 'Bungee Spice', sans-serif; color: var(--primary-orange); margin-bottom: 28px; letter-spacing: -1px; }
+
+.app-container { position: relative; max-width: 1400px; margin: 0 auto; padding: 40px; display: flex; flex-direction: column; align-items: flex-start; }
+.gato-decorativo { position: absolute; top: -50px; right: -150px; width: 800px; transform: scale(2); transform-origin: top right; z-index: 0; pointer-events: none; }
+header { max-width: 45%; margin: 80px 0 60px; position: relative; z-index: 2; }
+#logoCat { width: 500px; margin-bottom: 20px; }
+
+.control-panel, .display-area {
+  background: var(--bg-white); border-radius: var(--border-radius); box-shadow: var(--shadow-md); 
+  border: 2px solid var(--border-color); position: relative; z-index: 3; transition: var(--transition); margin-bottom: 50px;
 }
+.control-panel:hover, .display-area:hover { box-shadow: var(--shadow-lg); border-color: var(--primary-orange); }
 
-.intro-video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover; /* Preenche a tela toda sem distorcer */
-}
+.control-panel { display: flex; flex-wrap: wrap; gap: 24px; padding: 32px 36px; align-items: flex-end; max-width: fit-content; }
+.display-area { max-width: 500px; padding: 24px; z-index: 2; }
 
-.btn-skip-intro {
-  position: absolute;
-  bottom: 40px;
-  right: 40px;
-  background: rgba(245, 132, 43, 0.2);
-  color: white;
-  border: 2px solid var(--primary-orange);
-  padding: 12px 24px;
-  border-radius: 50px;
-  font-family: 'Poppins', sans-serif;
-  font-weight: 700;
-  cursor: pointer;
-  backdrop-filter: blur(10px);
-  transition: var(--transition);
-}
+.control-group { display: flex; flex-direction: column; gap: 8px; }
+.control-group label { font: 700 0.8rem 'Poppins', sans-serif; color: var(--primary-orange); text-transform: uppercase; letter-spacing: 1px; }
+.control-group input, .control-group select { padding: 12px 14px; border: 2px solid var(--border-color); border-radius: 10px; font: 0.95rem 'Poppins', sans-serif; background: var(--bg-white); color: var(--dark-text); transition: var(--transition); min-width: 160px; }
+.control-group input:focus, .control-group select:focus { outline: none; border-color: var(--primary-orange); box-shadow: 0 0 0 4px rgba(245, 132, 43, 0.1); background: rgba(245, 132, 43, 0.02); }
 
-.btn-skip-intro:hover {
-  background: var(--primary-orange);
-  transform: scale(1.1);
-}
+button { font: 700 0.95rem 'Poppins', sans-serif; color: white; cursor: pointer; transition: var(--transition); border: none; text-transform: uppercase; box-shadow: var(--shadow-md); letter-spacing: 0.5px; }
+.btn-generate { padding: 14px 32px; background: linear-gradient(135deg, var(--primary-orange) 0%, #E8721F 100%); border-radius: 10px; position: relative; overflow: hidden; white-space: nowrap; }
+.btn-generate::before { content: ''; position: absolute; inset: 0 100% 0 -100%; background: rgba(255, 255, 255, 0.2); transition: left 0.3s ease; }
+.btn-generate:hover::before { left: 100%; }
+.btn-save { padding: 14px 36px; background: linear-gradient(135deg, var(--accent-teal) 0%, #5AB5A8 100%); border-radius: 10px; font-size: 0.9rem; }
+.btn-remove { padding: 10px 16px; background: linear-gradient(135deg, var(--primary-orange) 0%, #E8721F 100%); border-radius: 8px; font-size: 0.85rem; width: 100%; margin-top: -12px; z-index: 1; box-shadow: var(--shadow-sm); }
 
-/* Garante que o container principal tenha espaço para o gatinho gigante */
-.app-container {
-  overflow: visible; /* Mantido para o gato não ser cortado */
-}
-/* ============================================
-   HEADER
-   ============================================ */
+button:active { transform: translateY(-1px); }
+.btn-generate:hover, .btn-save:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.btn-remove:hover { box-shadow: var(--shadow-md); }
 
-header {
-  text-align: left;
-  margin-top: 80px;
-  margin-bottom: 60px;
-  max-width: 45%;
-  position: relative;
-  z-index: 2;
-}
+.featured-cat { width: 100%; border-radius: 12px; box-shadow: var(--shadow-md); transition: var(--transition); }
+.gallery-section { position: relative; z-index: 2; width: 100%; max-width: 800px; }
+.grid-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 20px; }
+.gallery-card { background: var(--bg-white); border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--shadow-sm); transition: var(--transition); border: 2px solid var(--border-color); display: flex; flex-direction: column; font-family: serif; }
+.gallery-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--primary-orange); }
+.gallery-card img { width: 100%; height: 200px; object-fit: cover; transition: var(--transition); }
+.gallery-card:hover img { transform: scale(1.08); }
 
-#logoCat{
-  width: 500px;
-  height: auto;
-  margin-bottom: 20px;
-}
+.intro-container { position: fixed; inset: 0; background: #000; display: flex; justify-content: center; align-items: center; z-index: 9999; }
+.intro-video { width: 100%; height: 100%; object-fit: cover; }
+.btn-skip-intro { position: absolute; bottom: 40px; right: 40px; background: rgba(245, 132, 43, 0.2); border: 2px solid var(--primary-orange); padding: 12px 24px; border-radius: 50px; backdrop-filter: blur(10px); }
+.btn-skip-intro:hover { background: var(--primary-orange); transform: scale(1.1); }
 
-header h1 {
-  font-size: 4.5rem;
-  font-weight: 800;
-  color: var(--primary-orange);
-  margin: 0;
-  letter-spacing: -2px;
-  line-height: 1.1;
-  font-family: 'Poppins', sans-serif;
-  text-shadow: 2px 4px 8px rgba(245, 132, 43, 0.1);
-}
-
-header p {
-  font-size: 1rem;
-  color: var(--light-text);
-  margin-top: 8px;
-  font-weight: 500;
-}
-
-/* ============================================
-   CONTROL PANEL
-   ============================================ */
-
-.control-panel {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-  background: var(--bg-white);
-  padding: 32px 36px;
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow-md);
-  position: relative;
-  z-index: 3;
-  align-items: flex-end;
-  justify-content: flex-start;
-  margin-bottom: 50px;
-  border: 2px solid var(--border-color);
-  max-width: fit-content;
-  transition: var(--transition);
-}
-
-.control-panel:hover {
-  box-shadow: var(--shadow-lg);
-  border-color: var(--primary-orange);
-}
-
-/* ============================================
-   CONTROL GROUP
-   ============================================ */
-
-.control-group {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.control-group label {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--primary-orange);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.control-group input,
-.control-group select {
-  padding: 12px 14px;
-  border: 2px solid var(--border-color);
-  border-radius: 10px;
-  font-size: 0.95rem;
-  font-family: 'Poppins', sans-serif;
-  background-color: var(--bg-white);
-  color: var(--dark-text);
-  transition: var(--transition);
-  min-width: 160px;
-}
-
-.control-group input::placeholder {
-  color: var(--light-text);
-}
-
-.control-group input:focus,
-.control-group select:focus {
-  outline: none;
-  border-color: var(--primary-orange);
-  box-shadow: 0 0 0 4px rgba(245, 132, 43, 0.1);
-  background-color: rgba(245, 132, 43, 0.02);
-}
-
-/* ============================================
-   BOTÕES
-   ============================================ */
-
-button {
-  font-family: 'Poppins', sans-serif;
-  cursor: pointer;
-  transition: var(--transition);
-  border: none;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-}
-
-.btn-generate {
-  padding: 14px 32px;
-  background: linear-gradient(135deg, var(--primary-orange) 0%, #E8721F 100%);
-  color: white;
-  border-radius: 10px;
-  font-size: 0.95rem;
-  text-transform: uppercase;
-  box-shadow: var(--shadow-md);
-  white-space: nowrap;
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-generate::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: rgba(255, 255, 255, 0.2);
-  transition: left 0.3s ease;
-}
-
-.btn-generate:hover::before {
-  left: 100%;
-}
-
-.btn-generate:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-lg);
-}
-
-.btn-generate:active {
-  transform: translateY(-1px);
-}
-
-.btn-save {
-  padding: 14px 36px;
-  background: linear-gradient(135deg, var(--accent-teal) 0%, #5AB5A8 100%);
-  color: white;
-  border-radius: 10px;
-  font-size: 1rem;
-  margin-top: 0;
-  box-shadow: var(--shadow-md);
-  text-transform: uppercase;
-  font-size: 0.9rem;
-}
-
-.btn-save:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-lg);
-}
-
-.btn-save:active {
-  transform: translateY(-1px);
-}
-
-.btn-remove {
-  padding: 10px 16px;
-  background: linear-gradient(135deg, var(--primary-orange) 0%, #E8721F 100%);
-  color: white;
-  border-radius: 8px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  width: 100%;
-  z-index: 1;
-  margin-top: -12px;
-  box-shadow: var(--shadow-sm);
-}
-
-.btn-remove:hover {
-  box-shadow: var(--shadow-md);
-}
-
-.btn-remove:active {
-  transform: translateY(0);
-}
-
-/* ============================================
-   DISPLAY AREA
-   ============================================ */
-
-.display-area {
-  position: relative;
-  z-index: 2;
-  max-width: 500px;
-  text-align: left;
-  margin-bottom: 60px;
-  background: var(--bg-white);
-  padding: 24px;
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow-md);
-  border: 2px solid var(--border-color);
-  transition: var(--transition);
-}
-
-.display-area:hover {
-  box-shadow: var(--shadow-lg);
-  border-color: var(--primary-orange);
-}
-
-.featured-cat {
-  width: 100%;
-  height: auto;
-  border-radius: 12px;
-  box-shadow: var(--shadow-md);
-  transition: var(--transition);
-}
-
-/* ============================================
-   GALLERY SECTION
-   ============================================ */
-
-.gallery-section {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 800px;
-}
-
-.gallery-section h3 {
-  font-size: 2rem;
-  font-weight: 800;
-  color: var(--primary-orange);
-  margin-bottom: 28px;
-  letter-spacing: -1px;
-}
-
-.grid-gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 20px;
-}
-
-.gallery-card {
-  background: var(--bg-white);
-  border-radius: var(--border-radius);
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-  transition: var(--transition);
-  border: 2px solid var(--border-color);
-  display: flex;
-  flex-direction: column;
-  font-family: serif;
-}
-
-
-.gallery-card img {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  transition: var(--transition);
-}
-
-.gallery-card:hover img {
-  transform: scale(1.08);
-}
-
-/* ============================================
-   RESPONSIVIDADE
-   ============================================ */
-
-@media (max-width: 1024px) {
-  header {
-    max-width: 60%;
-  }
-
-  header h1 {
-    font-size: 3.5rem;
-  }
-}
-
+@media (max-width: 1024px) { header { max-width: 60%; } header h1 { font-size: 3.5rem; } }
 @media (max-width: 768px) {
-  .gato-decorativo {
-    width: 200px;
-    top: 10px;
-    right: 10px;
-    transform: scale(1);
-  }
-
-  header {
-    max-width: 100%;
-    text-align: center;
-    margin-top: 40px;
-    margin-bottom: 40px;
-  }
-
-  header h1 {
-    font-size: 2.5rem;
-  }
-
-  .app-container {
-    align-items: center;
-    padding: 20px;
-  }
-
-  .control-panel {
-    flex-direction: column;
-    align-items: stretch;
-    width: 100%;
-    max-width: 100%;
-    gap: 16px;
-    padding: 24px;
-  }
-
-  .control-group {
-    min-width: 100%;
-  }
-
-  .control-group input,
-  .control-group select {
-    min-width: 100%;
-  }
-
-  .btn-generate {
-    width: 100%;
-  }
-
-  .display-area {
-    max-width: 100%;
-    padding: 16px;
-  }
-
-  .gallery-section {
-    max-width: 100%;
-  }
-
-  .gallery-section h3 {
-    font-size: 1.5rem;
-    margin-bottom: 16px;
-  }
-
-  .grid-gallery {
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 16px;
-  }
-
-  .gallery-card img {
-    height: 140px;
-  }
+  .gato-decorativo { width: 200px; top: 10px; right: 10px; transform: scale(1); }
+  header { max-width: 100%; text-align: center; margin: 40px 0; } header h1 { font-size: 2.5rem; }
+  .app-container { align-items: center; padding: 20px; }
+  .control-panel { flex-direction: column; align-items: stretch; width: 100%; gap: 16px; padding: 24px; }
+  .control-group, .control-group input, .control-group select, .btn-generate { min-width: 100%; width: 100%; }
+  .display-area, .gallery-section { max-width: 100%; padding: 16px; }
+  .gallery-section h3 { font-size: 1.5rem; margin-bottom: 16px; }
+  .grid-gallery { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px; }
+  .gallery-card img { height: 140px; }
 }
-
 @media (max-width: 480px) {
-  .app-container {
-    padding: 16px;
-  }
-
-  header {
-    margin-top: 20px;
-    margin-bottom: 24px;
-  }
-
-  header h1 {
-    font-size: 1.8rem;
-  }
-
-  .control-panel {
-    padding: 16px;
-    gap: 12px;
-  }
-
-  .control-group label {
-    font-size: 0.75rem;
-  }
-
-  .control-group input,
-  .control-group select {
-    padding: 10px 12px;
-    font-size: 0.9rem;
-  }
-
-  .display-area {
-    padding: 12px;
-    margin-bottom: 40px;
-  }
-
-  .gallery-section h3 {
-    font-size: 1.3rem;
-  }
-
-  .grid-gallery {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-  }
-
-  .gallery-card img {
-    height: 120px;
-  }
+  .app-container, .control-panel { padding: 16px; gap: 12px; }
+  header { margin: 20px 0 24px; } header h1 { font-size: 1.8rem; }
+  .control-group label { font-size: 0.75rem; }
+  .control-group input, .control-group select { padding: 10px 12px; font-size: 0.9rem; }
+  .display-area { padding: 12px; margin-bottom: 40px; }
+  .gallery-section h3 { font-size: 1.3rem; }
+  .grid-gallery { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .gallery-card img { height: 120px; }
 }
 
-/* ============================================
-   ANIMAÇÕES
-   ============================================ */
-
-@keyframes slideInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.control-panel,
-.display-area,
-.gallery-section {
-  animation: slideInUp 0.5s ease-out;
-}
-
-/* ============================================
-   ACESSIBILIDADE
-   ============================================ */
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline: 3px solid var(--primary-orange);
-  outline-offset: 2px;
-}
-.bungee {
-  font-family: "Bungee Spice", sans-serif;
-}
-h3 {
-  font-family: "Bungee Spice", sans-serif;
-}
+@keyframes slideInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.control-panel, .display-area, .gallery-section { animation: slideInUp 0.5s ease-out; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--primary-orange); outline-offset: 2px; }
